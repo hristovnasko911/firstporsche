@@ -1,0 +1,100 @@
+/* Основни стилове за автобиографията */
+:root{
+  --accent:#0b5fff;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --muted:#666;
+  --max-width:900px;
+  --gap:18px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:#222;
+  margin:0;
+  padding:32px;
+  display:flex;
+  justify-content:center;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  background:var(--card);
+  border-radius:10px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(40,50,80,0.08);
+}
+
+/* Хедър */
+.header{
+  display:flex;
+  gap:var(--gap);
+  align-items:center;
+  border-bottom:1px solid #eee;
+  padding-bottom:18px;
+}
+
+.profile-photo img{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:12px;
+  border:2px solid #eee;
+}
+
+.intro{flex:1}
+.name{
+  margin:0;
+  font-size:28px;
+  color:var(--accent);
+}
+.title{
+  margin:6px 0 8px;
+  color:var(--muted);
+}
+.contact, .links{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* Секции */
+section{
+  margin-top:20px;
+}
+h2{
+  font-size:16px;
+  margin:0 0 10px 0;
+  color:#111;
+  border-left:4px solid var(--accent);
+  padding-left:10px;
+}
+.meta{color:var(--muted); font-size:13px; margin:4px 0 8px}
+
+.job, .edu-item{margin-bottom:12px}
+.job h3, .edu-item h3{margin:0; font-size:15px}
+.skill-list{display:flex;flex-wrap:wrap;gap:12px}
+.skill{flex:1 1 200px;background:#fafbff;padding:10px;border-radius:8px;border:1px solid #f0f4ff}
+
+/* Footer */
+.footer{margin-top:20px;padding-top:10px;border-top:1px solid #eee}
+
+/* Отзивчивост */
+@media (max-width:720px){
+  .header{flex-direction:column;align-items:flex-start}
+  .profile-photo img{width:96px;height:96px}
+  .skill-list{flex-direction:column}
+}
+
+/* Print-friendly */
+@media print{
+  body{background:white;padding:0}
+  .container{box-shadow:none;border-radius:0;padding:0}
+  .profile-photo img{display:none}
+  a:after{content:" (" attr(href) ")";}
+}
